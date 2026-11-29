@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Main Kitchen - Gomantak Saguti Restaurant</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6f8;color:#20242a;min-height:100vh}
+.header{background:#7b2d26;color:white;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand h1{font-size:24px}
+.brand p{margin-top:5px;opacity:.9}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer;background:white;color:#7b2d26}
+.btn:hover{opacity:.9}
+.container{max-width:1250px;margin:auto;padding:25px 20px}
+.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:15px}
+.title p{color:#6b7280;font-size:13px;margin-top:5px}
+.refresh{color:#6b7280;font-size:13px;text-align:right}
+.kds-info{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.info-box{background:white;border:1px solid #e5e7eb;border-radius:10px;padding:12px 18px;min-width:150px}
+.info-label{font-size:12px;color:#6b7280}
+.info-value{font-size:20px;font-weight:bold;margin-top:4px}
+.connection{padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block}
+.online{background:#e8f8ed;color:#15803d}
+.offline{background:#feecec;color:#dc2626}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{background:white;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0000000d}
+.card.overdue{border:2px solid #dc2626}
+.card.attention{border:2px solid #d97706}
+.head{padding:17px;background:#fafafa;border-bottom:1px solid #e5e7eb}
+.order-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.order{font-size:19px;font-weight:bold}
+.timer{font-size:13px;font-weight:bold;padding:6px 9px;border-radius:20px;background:#eef2f7;color:#374151;white-space:nowrap}
+.timer.normal{background:#e8f8ed;color:#15803d}
+.timer.attention{background:#fff4cc;color:#a16207}
+.timer.delayed{background:#feecec;color:#dc2626}
+.order-time{margin-top:7px;font-size:12px;color:#6b7280}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.meta span{background:#f0f1f3;padding:5px 8px;border-radius:6px;font-size:12px;color:#4b5563}
+.warning{margin-top:10px;background:#feecec;color:#dc2626;padding:8px 10px;border-radius:7px;font-size:12px;font-weight:bold}
+.items{padding:14px}
+.item{border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin-bottom:10px}
+.item:last-child{margin-bottom:0}
+.top{display:flex;justify-content:space-between;gap:10px}
+.name{font-weight:bold;font-size:16px}
+.qty{color:#6b7280;font-size:13px;white-space:nowrap}
+.details{display:flex;justify-content:space-between;gap:10px;color:#6b7280;font-size:13px;margin:9px 0 12px}
+.row{display:flex;gap:10px;align-items:center}
+.select{flex:1;min-width:0;padding:9px;border:1px solid #ddd;border-radius:7px;font-weight:bold;cursor:pointer}
+.badge{padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.pending{background:#fff7df;color:#9a6700}
+.preparing{background:#e8f0ff;color:#1d4ed8}
+.completed{background:#e8f8ed;color:#15803d}
+.msg{font-size:12px;font-weight:bold;margin-top:8px}
+.success{color:#15803d}
+.error{color:#dc2626}
+.empty,.errorbox,.loading{background:white;border-radius:12px;padding:35px;text-align:center;color:#6b7280}
+.errorbox{color:#dc2626;border:1px solid #fecaca}
+.staff-login-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff8f0,#f2ddd0)}
+.staff-login-card{width:390px;max-width:100%;background:#fff;border-radius:18px;padding:32px;text-align:center;box-shadow:0 24px 60px rgba(70,35,25,.20);border-top:5px solid #7b2d26}
+.staff-login-icon{font-size:44px;margin-bottom:8px}
+.staff-login-card h2{color:#7b2d26;margin-bottom:5px}
+.staff-login-card p{color:#6b7280;margin-bottom:14px}
+.staff-role-badge{display:inline-block;background:#fff0e8;color:#7b2d26;border:1px solid #f0cdbd;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:bold;margin-bottom:18px}
+.staff-login-card input{width:100%;padding:12px 13px;margin:6px 0;border:1px solid #ddd1c8;border-radius:8px;outline:none;font-size:14px}
+.staff-login-card input:focus{border-color:#7b2d26;box-shadow:0 0 0 3px rgba(123,45,38,.10)}
+.staff-login-card button{width:100%;padding:12px;border:0;border-radius:8px;background:#7b2d26;color:white;font-weight:bold;cursor:pointer;margin:10px 0 12px}
+.staff-login-card button:hover{opacity:.92}
+.staff-login-card small{display:block;color:#8a817b;line-height:1.5}
+.login-error{color:#dc2626;font-size:13px;font-weight:bold;min-height:18px;margin-top:5px}
+.kitchen-notification{position:fixed;top:20px;right:20px;z-index:5000;background:#7b2d26;color:white;padding:12px 16px;border-radius:10px;box-shadow:0 8px 25px #0003;display:none;min-width:260px}
+.kitchen-notification strong{display:block;margin-bottom:3px}
+.kitchen-notification span{font-size:13px}
+@media(max-width:700px){
+ .header,.title{flex-direction:column;align-items:flex-start}
+ .refresh{text-align:left}
+ .grid{grid-template-columns:1fr}
+ .kds-info{display:grid;grid-template-columns:1fr 1fr}
+ .actions{width:100%}
+ .actions .btn{flex:1}
+ .info-box{min-width:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="kitchenNotification" class="kitchen-notification" role="status" aria-live="polite">
+<strong id="kitchenNotificationTitle">🔔 New Order</strong>
+<span id="kitchenNotificationText"></span>
+</div>
+
+<div id="staffLoginOverlay" class="staff-login-overlay">
+<div class="staff-login-card">
+<div class="staff-login-icon">👨‍🍳</div>
+<h2>Main Kitchen</h2>
+<p>Kitchen Staff Login</p>
+<div class="staff-role-badge">🔐 KITCHEN STAFF • MAIN KITCHEN</div>
+
+<form id="staffLoginForm">
+<input type="text" id="staffUsername" placeholder="Username"
+autocomplete="username" aria-label="Username" required>
+<input type="password" id="staffPassword" placeholder="Password"
+autocomplete="current-password" aria-label="Password" required>
+<button type="submit">Enter Kitchen</button>
+</form>
+
+<div id="loginError" class="login-error" role="alert"></div>
+<small>Only authorized Main Kitchen staff should use this screen.</small>
+</div>
+</div>
+
+<header class="header">
+<div class="brand">
+<h1>Gomantak Saguti Restaurant</h1>
+<p>Kitchen Staff • Main Kitchen Section</p>
+</div>
+<div class="actions">
+<button class="btn" id="refreshButton">↻ Refresh</button>
+<button class="btn" id="logoutButton">🔒 Logout</button>
+<button class="btn" id="backButton">← Back to Admin</button>
+</div>
+</header>
+
+<main class="container">
+<div class="title">
+<div>
+<h2>Main Kitchen</h2>
+<p>Manage individual food item preparation status.</p>
+</div>
+<div class="refresh" id="stamp">Waiting for login...</div>
+</div>
+
+<div class="kds-info">
+<div class="info-box"><div class="info-label">Active Orders</div><div class="info-value" id="activeCount">0</div></div>
+<div class="info-box"><div class="info-label">Pending Items</div><div class="info-value" id="pendingCount">0</div></div>
+<div class="info-box"><div class="info-label">Preparing Items</div><div class="info-value" id="preparingCount">0</div></div>
+<div class="info-box"><div class="info-label">Completed Items</div><div class="info-value" id="completedCount">0</div></div>
+<div class="info-box"><div class="info-label">Server</div><div><span id="connection" class="connection offline">Not connected</span></div></div>
+</div>
+
+<div id="orders" class="grid">
+<div class="loading">Please log in to load kitchen orders.</div>
+</div>
+</main>
+
+<script>
+"use strict";
+
+/*
+ * FRONTEND-ONLY LOGIN.
+ * This is not secure server authentication.
+ * Credentials can be discovered in this HTML file.
+ * Protect the Spring Boot APIs separately before deployment.
+ */
+
+const STAFF_ROLE = "KITCHEN_STAFF";
+const STAFF_SECTION = "Main Kitchen";
+const STAFF_USERNAME = "mainkitchen";
+const STAFF_PASSWORD = "kitchen123";
+
+const API = "http://localhost:8080/api/orders";
+const OVERDUE_MINUTES = 10;
+const REFRESH_INTERVAL = 5000;
+
+let previousActiveOrderKeys = new Set();
+let firstLoad = true;
+let loggedIn = false;
+let refreshTimer = null;
+let clockTimer = null;
+let notificationTimer = null;
+let requestInProgress = false;
+let lastOrders = [];
+
+const $ = id => document.getElementById(id);
+
+function esc(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function money(value) {
+    const number = Number(value ?? 0);
+    return "₹" + (Number.isFinite(number) ? number : 0).toFixed(2);
+}
+
+function cls(status) {
+    status = String(status || "PENDING").toUpperCase();
+    if (status === "PREPARING") return "preparing";
+    if (status === "COMPLETED") return "completed";
+    return "pending";
+}
+
+function getOrderDate(order) {
+    return order.createdAt || order.orderDate || order.created_at ||
+        order.orderTime || order.timestamp || null;
+}
+
+function getAgeMinutes(order) {
+    const value = getOrderDate(order);
+    if (!value) return 0;
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return 0;
+    return Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
+}
+
+function timerText(minutes) {
+    if (minutes < 1) return "Just now";
+    return minutes === 1 ? "1 min" : minutes + " min";
+}
+
+function timerClass(minutes) {
+    if (minutes >= OVERDUE_MINUTES) return "delayed";
+    if (minutes >= 5) return "attention";
+    return "normal";
+}
+
+function formatOrderTime(value) {
+    if (!value) return "Time unavailable";
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return esc(value);
+    return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+/* =========================================================
+   SECTION CLASSIFIER (same rules in every kitchen page)
+   1. The menu CATEGORY decides first (e.g. "Bakery - Cakes").
+   2. Only if the category is empty/unrecognised, fall back to
+      keywords in the dish name.
+   Returns "Bakery", "Beverages" or "Main Kitchen".
+========================================================= */
+
+function sectionOf(i){
+
+    var cat = String(
+        (i && (i.category || i.dishCategory || i.kitchenSection)) || ""
+    ).toLowerCase();
+
+    var name = String(
+        (i && (i.dishName || i.name || i.menuItemName)) || ""
+    ).toLowerCase();
+
+    /* Indian breads (naan, roti, kulcha...) are handled by the Bakery section */
+    if (/indian\s*bread|roti|naan/.test(cat)) return "Bakery";
+
+    if (/bakery|bread|cake|pastr|dessert|cookie|muffin|brownie|croissant|donut|doughnut/.test(cat))
+        return "Bakery";
+
+    if (/beverage|drink|juice|shake|\btea\b|coffee|lassi|soda|mocktail/.test(cat))
+        return "Beverages";
+
+    /* Rotis / naans are Bakery whatever category they were filed under */
+    if (/\b(naan|naans|nan|roti|rotis|chapati|chapatis|chapatti|phulka|phulkas|kulcha|kulchas|paratha|parathas|parotta|bhakri)\b/.test(name))
+        return "Bakery";
+
+    /* A known, non-bakery/non-beverage category (Starters, Soups...) is final */
+    if (cat.trim() !== "" && !/^main kitchen$/.test(cat.trim()) && /[a-z]/.test(cat))
+        return "Main Kitchen";
+
+    /* No usable category: guess from the dish name */
+    if (/\b(cakes?|breads?|buns?|pastr(y|ies)|puffs?|cookies?|muffins?|brownies?|croissants?|donuts?|doughnuts?|bakery|desserts?)\b/.test(name))
+        return "Bakery";
+
+    if (/\b(juices?|shakes?|tea|coffee|drinks?|soda|cola|lassi|mocktails?)\b/.test(name))
+        return "Beverages";
+
+    return "Main Kitchen";
+}
+
+function belongsToMainKitchen(item) {
+    return sectionOf(item) === "Main Kitchen";
+}
+
+function getKitchenItems(order) {
+    return (Array.isArray(order.items) ? order.items : [])
+        .filter(belongsToMainKitchen);
+}
+
+function isActiveItem(item) {
+    const status = String(item.status || "PENDING").toUpperCase();
+    return status === "PENDING" || status === "PREPARING";
+}
+
+function setConnection(online, label) {
+    $("connection").textContent = label || (online ? "Online" : "Offline");
+    $("connection").className = "connection " + (online ? "online" : "offline");
+}
+
+/* Login UI */
+
+function showLogin(message = "") {
+    loggedIn = false;
+    stopPolling();
+    $("staffLoginOverlay").style.display = "flex";
+    $("loginError").textContent = message;
+    $("staffPassword").value = "";
+    $("stamp").textContent = "Please log in";
+    $("orders").innerHTML = '<div class="empty">Log in to access Main Kitchen orders.</div>';
+    setConnection(false, "Logged out");
+    updateStatistics([]);
+}
+
+function checkStaffLogin(event) {
+    if (event) event.preventDefault();
+
+    const username = $("staffUsername").value.trim();
+    const password = $("staffPassword").value;
+
+    if (username === STAFF_USERNAME && password === STAFF_PASSWORD) {
+        loggedIn = true;
+
+        /*
+         * This is only a convenience flag, NOT a security token.
+         * Do not trust this value to protect API endpoints.
+         */
+        sessionStorage.setItem("kitchenDemoLoggedIn", "true");
+
+        $("staffLoginOverlay").style.display = "none";
+        $("loginError").textContent = "";
+        firstLoad = true;
+        previousActiveOrderKeys = new Set();
+
+        startPolling();
+        load();
+    } else {
+        $("loginError").textContent = "Invalid Main Kitchen username or password.";
+        $("staffPassword").value = "";
+        $("staffPassword").focus();
+    }
+}
+
+function logoutKitchenStaff() {
+    sessionStorage.removeItem("kitchenDemoLoggedIn");
+    showLogin();
+    $("staffUsername").focus();
+}
+
+/* Notifications */
+
+function showNotification(title, message) {
+    $("kitchenNotificationTitle").textContent = title;
+    $("kitchenNotificationText").textContent = message;
+    $("kitchenNotification").style.display = "block";
+
+    clearTimeout(notificationTimer);
+    notificationTimer = setTimeout(() => {
+        $("kitchenNotification").style.display = "none";
+    }, 4000);
+}
+
+function checkForNewOrders(orders) {
+    const currentKeys = new Set();
+
+    orders.forEach(order => {
+        const key = String(order.orderNumber ?? order.orderId ?? "");
+        if (key) currentKeys.add(key);
+    });
+
+    if (!firstLoad) {
+        const newKey = [...currentKeys].find(key => !previousActiveOrderKeys.has(key));
+        if (newKey) {
+            showNotification("🔔 New Order", "Order " + newKey + " has been received.");
+        }
+    }
+
+    previousActiveOrderKeys = currentKeys;
+}
+
+/* Fetch orders */
+
+async function load() {
+    if (!loggedIn || requestInProgress) return;
+    requestInProgress = true;
+
+    try {
+        const response = await fetch(API, { cache: "no-store" });
+
+        if (!response.ok) {
+            throw new Error("Server returned " + response.status);
+        }
+
+        const data = await response.json();
+
+        let orders = Array.isArray(data)
+            ? data
+            : (data.orders || data.content || []);
+
+        if (!Array.isArray(orders)) {
+            throw new Error("Unexpected response format from orders API.");
+        }
+
+        orders = orders
+            .map(order => ({ ...order, items: getKitchenItems(order) }))
+            .filter(order => order.items.length > 0);
+
+        orders.sort((a, b) => {
+            const da = new Date(getOrderDate(a) || 0).getTime();
+            const db = new Date(getOrderDate(b) || 0).getTime();
+            return da - db;
+        });
+
+        lastOrders = orders;
+        updateStatistics(orders);
+
+        const activeOrders = orders
+            .map(order => ({
+                ...order,
+                items: order.items.filter(isActiveItem)
+            }))
+            .filter(order => order.items.length > 0);
+
+        checkForNewOrders(activeOrders);
+        render(activeOrders);
+
+        setConnection(true, "Online");
+        $("stamp").textContent = "Last updated: " + new Date().toLocaleTimeString();
+        firstLoad = false;
+    } catch (error) {
+        console.error("Kitchen load error:", error);
+        setConnection(false, "Offline");
+
+        $("orders").innerHTML = `
+            <div class="errorbox">
+                <h3>Unable to load kitchen orders</h3>
+                <p style="margin-top:8px">${esc(error.message)}</p>
+                <p style="margin-top:8px">
+                    Make sure Spring Boot is running on port 8080
+                    and the API is accessible from this page.
+                </p>
+            </div>`;
+    } finally {
+        requestInProgress = false;
+    }
+}
+
+/* Render dashboard */
+
+function render(orders) {
+    const container = $("orders");
+
+    if (!orders.length) {
+        container.innerHTML = `
+            <div class="empty">
+                <h3>No Active Orders</h3>
+                <p style="margin-top:8px">
+                    There are currently no pending or preparing items for Main Kitchen.
+                </p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = orders.map(orderHtml).join("");
+}
+
+function orderHtml(order) {
+    const minutes = getAgeMinutes(order);
+    const overdue = minutes >= OVERDUE_MINUTES;
+    const cardClass = overdue ? "overdue" : (minutes >= 5 ? "attention" : "");
+
+    const customer = order.customerName
+        ? `<span>👤 ${esc(order.customerName)}</span>` : "";
+    const table = order.tableNumber
+        ? `<span>Table ${esc(order.tableNumber)}</span>` : "";
+    const orderType = order.orderType
+        ? `<span>${esc(order.orderType)}</span>` : "";
+
+    let warning = "";
+    if (overdue) {
+        warning = `<div class="warning">⚠ This order has been waiting for more than ${OVERDUE_MINUTES} minutes.</div>`;
+    } else if (minutes >= 5) {
+        warning = `<div class="warning" style="background:#fff4cc;color:#a16207">⏳ This order has been waiting for ${minutes} minutes.</div>`;
+    }
+
+    return `
+        <div class="card ${cardClass}">
+            <div class="head">
+                <div class="order-row">
+                    <div class="order">Order #${esc(order.orderNumber ?? order.orderId ?? "N/A")}</div>
+                    <div class="timer ${timerClass(minutes)}" data-created="${esc(getOrderDate(order) || "")}">
+                        ⏱ ${timerText(minutes)}
+                    </div>
+                </div>
+                <div class="order-time">Placed: ${formatOrderTime(getOrderDate(order))}</div>
+                <div class="meta">${customer}${table}${orderType}</div>
+                ${warning}
+            </div>
+            <div class="items">${order.items.map(item => itemHtml(item)).join("")}</div>
+        </div>`;
+}
+
+function itemHtml(item) {
+    const status = String(item.status || "PENDING").toUpperCase();
+    const itemId = item.orderItemId ?? item.id ?? "";
+
+    return `
+        <div class="item">
+            <div class="top">
+                <div class="name">${esc(item.dishName || item.menuItemName || item.name || "Unnamed Item")}</div>
+                <div class="qty">Qty: ${esc(item.quantity ?? 0)}</div>
+            </div>
+            <div class="details">
+                <span>Price: ${money(item.price)}</span>
+                <span>Subtotal: ${money(item.subtotal)}</span>
+            </div>
+            <div class="row">
+                <span class="badge ${cls(status)}">${esc(status)}</span>
+                <select class="select"
+                    data-item="${esc(itemId)}"
+                    data-old="${esc(status)}"
+                    aria-label="Update status for ${esc(item.dishName || item.name || "item")}"
+                    onchange="changeStatus(this)">
+                    <option value="PENDING" ${status === "PENDING" ? "selected" : ""}>PENDING</option>
+                    <option value="PREPARING" ${status === "PREPARING" ? "selected" : ""}>PREPARING</option>
+                    <option value="COMPLETED" ${status === "COMPLETED" ? "selected" : ""}>COMPLETED</option>
+                </select>
+            </div>
+            <div class="msg" role="status"></div>
+        </div>`;
+}
+
+/* Update one item */
+
+async function changeStatus(select) {
+    if (!loggedIn) {
+        showLogin("Please log in first.");
+        return;
+    }
+
+    const oldStatus = select.dataset.old;
+    const newStatus = select.value;
+    const itemId = select.dataset.item;
+
+    if (!itemId) {
+        select.value = oldStatus;
+        const msg = select.closest(".item").querySelector(".msg");
+        msg.textContent = "Missing order item ID; status was not updated.";
+        msg.className = "msg error";
+        return;
+    }
+
+    select.disabled = true;
+
+    try {
+        const response = await fetch(
+            `${API}/items/${encodeURIComponent(itemId)}/status`,
+            {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: newStatus })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Status update failed (HTTP " + response.status + ").");
+        }
+
+        select.dataset.old = newStatus;
+
+        const item = select.closest(".item");
+        const badge = item.querySelector(".badge");
+        const msg = item.querySelector(".msg");
+
+        badge.textContent = newStatus;
+        badge.className = "badge " + cls(newStatus);
+        msg.textContent = "Status updated successfully.";
+        msg.className = "msg success";
+
+        setTimeout(() => { if (loggedIn) load(); }, 500);
+        setTimeout(() => {
+            msg.textContent = "";
+            msg.className = "msg";
+        }, 2500);
+    } catch (error) {
+        console.error(error);
+        select.value = oldStatus;
+
+        const msg = select.closest(".item").querySelector(".msg");
+        msg.textContent = error.message || "Unable to update status.";
+        msg.className = "msg error";
+    } finally {
+        select.disabled = false;
+    }
+}
+
+/* Statistics */
+
+function updateStatistics(orders) {
+    let pending = 0;
+    let preparing = 0;
+    let completed = 0;
+    let activeOrders = 0;
+
+    orders.forEach(order => {
+        let hasActive = false;
+
+        (order.items || []).forEach(item => {
+            const status = String(item.status || "PENDING").toUpperCase();
+
+            if (status === "PENDING") {
+                pending++;
+                hasActive = true;
+            } else if (status === "PREPARING") {
+                preparing++;
+                hasActive = true;
+            } else if (status === "COMPLETED") {
+                completed++;
+            }
+        });
+
+        if (hasActive) activeOrders++;
+    });
+
+    $("activeCount").textContent = activeOrders;
+    $("pendingCount").textContent = pending;
+    $("preparingCount").textContent = preparing;
+    $("completedCount").textContent = completed;
+}
+
+/* Timer updates */
+
+function updateTimers() {
+    if (!loggedIn) return;
+
+    document.querySelectorAll(".timer").forEach(timer => {
+        const created = timer.dataset.created;
+        if (!created) return;
+
+        const date = new Date(created);
+        if (isNaN(date.getTime())) return;
+
+        const minutes = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
+        timer.textContent = "⏱ " + timerText(minutes);
+
+        timer.classList.remove("normal", "attention", "delayed");
+        timer.classList.add(timerClass(minutes));
+
+        const card = timer.closest(".card");
+        if (card) {
+            card.classList.remove("attention", "overdue");
+            if (minutes >= OVERDUE_MINUTES) {
+                card.classList.add("overdue");
+            } else if (minutes >= 5) {
+                card.classList.add("attention");
+            }
+        }
+    });
+}
+
+/* Polling controls */
+
+function stopPolling() {
+    if (refreshTimer !== null) clearInterval(refreshTimer);
+    if (clockTimer !== null) clearInterval(clockTimer);
+    refreshTimer = null;
+    clockTimer = null;
+}
+
+function startPolling() {
+    stopPolling();
+    refreshTimer = setInterval(load, REFRESH_INTERVAL);
+    clockTimer = setInterval(updateTimers, 1000);
+}
+
+function refreshOrders() {
+    if (loggedIn) load();
+}
+
+$("staffLoginForm").addEventListener("submit", checkStaffLogin);
+$("refreshButton").addEventListener("click", refreshOrders);
+$("logoutButton").addEventListener("click", logoutKitchenStaff);
+$("backButton").addEventListener("click", () => {
+    window.location.href = "admin1.html";
+});
+
+/* Start locked. A refresh requires staff to log in again. */
+
+document.addEventListener("DOMContentLoaded", () => {
+    sessionStorage.removeItem("kitchenDemoLoggedIn");
+    showLogin();
+});
+</script>
+</body>
+</html>
